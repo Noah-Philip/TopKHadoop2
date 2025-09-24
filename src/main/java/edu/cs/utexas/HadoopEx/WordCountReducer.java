@@ -12,11 +12,13 @@ public class WordCountReducer extends  Reducer<Text, IntWritable, Text, IntWrita
            throws IOException, InterruptedException {
 	   
        int sum = 0;
-       
+       int count = 0;
        for (IntWritable value : values) {
            sum += value.get();
+           count++;
        }
+
        
-       context.write(text, new IntWritable(sum));
+       context.write(text, new IntWritable(sum/count));
    }
 }

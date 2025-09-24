@@ -9,18 +9,21 @@ import org.apache.hadoop.mapreduce.Mapper;
 
 public class WordCountMapper extends Mapper<Object, Text, Text, IntWritable> {
 
-	// Create a counter and initialize with 1
-	private final IntWritable counter = new IntWritable(1);
 	// Create a hadoop text object to store words
+	//private final IntWritable counter = new IntWritable(1);
 	private Text word = new Text();
-
+	
 	public void map(Object key, Text value, Context context) 
 			throws IOException, InterruptedException {
-		
-		StringTokenizer itr = new StringTokenizer(value.toString());
-		while (itr.hasMoreTokens()) {
-			word.set(itr.nextToken());
-			context.write(word, counter);
+		IntWritable word2 = new IntWritable();
+		String[] split = value.toString().split(",");
+		String origin = split[4];
+		word.set(origin);
+		try{
+			word2.set((int) Float.parseFloat(split[11]));
+			context.write(word, word2);
 		}
+		catch(NumberFormatException e){}
+		
 	}
 }
